@@ -290,7 +290,7 @@ class MainActivity : Activity() {
                 }
             }
             card.addView(label(note.title.ifEmpty { "无标题" }, 16f, true))
-            val preview = note.content.replace("\\n", " ").take(110)
+            val preview = note.content.replace("\n", " ").take(110)
             card.addView(label(preview.ifEmpty { "（无正文）" }, 13f, false).apply {
                 setTextColor(Color.LTGRAY)
             }, marginParams(top = 5))
@@ -380,7 +380,7 @@ class MainActivity : Activity() {
             }
             val names = devices.map { device ->
                 val name = device.name ?: "蓝牙设备"
-                "$name\\n${device.address}"
+                "$name\n${device.address}"
             }.toTypedArray()
             AlertDialog.Builder(this)
                 .setTitle("选择要同步的手机")
